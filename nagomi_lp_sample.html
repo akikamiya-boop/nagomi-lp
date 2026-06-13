@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生前整理相談会｜生前整理相談室 和〜なごみ〜</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green-dark: #4a6741;
+    --green-mid: #5a7a50;
+    --green-light: #7a9e6a;
+    --green-pale: #deebd5;
+    --green-mist: #f0f5ec;
+    --beige: #faf6ed;
+    --beige-dark: #f0e8d5;
+    --text-main: #2a2a2a;
+    --text-mid: #4a4a4a;
+    --text-muted: #7a7a7a;
+    --accent: #e05a2b;
+    --accent-yellow: #f0a020;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    color: var(--text-main);
+    background: var(--white);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--beige-dark);
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--green-dark);
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+    display: block;
+    letter-spacing: 0.08em;
+  }
+
+  .header-cta {
+    background: var(--green-mid);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--beige);
+    color: var(--text-main);
+    padding: 72px 24px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(74, 124, 47, 0.08);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: -40px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(224, 90, 43, 0.06);
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(74, 124, 47, 0.12);
+    color: var(--green-mid);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+
+  .hero h1 {
+    font-size: clamp(26px, 6vw, 40px);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .hero h1 span {
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.9;
+    margin-bottom: 36px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+
+  .hero-date-box {
+    background: var(--white);
+    border: 1px solid var(--beige-dark);
+    border-radius: 6px;
+    display: inline-block;
+    padding: 18px 32px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .hero-date-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--green-mid);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .hero-dates {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.7;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-time {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--green-mid);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    position: relative;
+  }
+
+  .hero-cta-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  /* ===== TROUBLE ===== */
+  .trouble {
+    background: var(--beige);
+    padding: 64px 24px;
+  }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--green-mid);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .section-title h2 {
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+  }
+
+  .trouble-grid {
+    max-width: 640px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .trouble-item {
+    background: var(--white);
+    border: 1px solid var(--beige-dark);
+    border-left: 3px solid var(--accent);
+    padding: 16px 18px;
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .trouble-item::before {
+    content: '□ ';
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ===== CONCEPT ===== */
+  .concept {
+    background: var(--white);
+    padding: 72px 24px;
+    text-align: center;
+  }
+
+  .concept-quote {
+    font-size: clamp(18px, 4vw, 26px);
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1.8;
+    letter-spacing: 0.06em;
+    margin-bottom: 32px;
+    position: relative;
+    display: inline-block;
+  }
+
+  .concept-quote::before {
+    content: '';
+    display: block;
+    width: 2px;
+    height: 40px;
+    background: var(--accent);
+    margin: 0 auto 24px;
+  }
+
+  .concept-body {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 2.0;
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+
+  .concept-tagline {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green-mid);
+    letter-spacing: 0.1em;
+  }
+
+  .staff-section {
+    background: var(--beige);
+    padding: 64px 24px;
+  }
+
+  .staff-card {
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    background: var(--white);
+    border: 1px solid var(--beige-dark);
+    border-radius: 12px;
+    padding: 32px;
+  }
+
+  .staff-photo {
+    width: 120px;
+    height: 120px;
+    min-width: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 3px solid var(--green-pale);
+  }
+
+  .staff-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .staff-role {
+    font-size: 12px;
+    color: var(--green-mid);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .staff-badge {
+    display: inline-block;
+    background: var(--green-mist);
+    border: 1px solid var(--green-pale);
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .staff-message {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 480px) {
+    .staff-card {
+      flex-direction: column;
+      text-align: center;
+      gap: 20px;
+    }
+  }
+
+  /* ===== FLOW ===== */
+  .flow {
+    background: var(--green-mist);
+    padding: 64px 24px;
+  }
+
+  .flow-steps {
+    max-width: 640px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px dashed rgba(45, 106, 79, 0.25);
+  }
+
+  .flow-step:last-child {
+    border-bottom: none;
+  }
+
+  .flow-num {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0;
+  }
+
+  .flow-content h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .flow-content p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ===== DETAIL ===== */
+  .detail {
+    background: var(--white);
+    padding: 64px 24px;
+  }
+
+  .detail-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--green-mist);
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 40px 36px;
+    border: 1px solid var(--green-pale);
+  }
+
+  .detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  .detail-table tr {
+    border-bottom: 1px solid var(--beige-dark);
+  }
+
+  .detail-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .detail-table th {
+    width: 30%;
+    text-align: left;
+    font-weight: 700;
+    color: var(--green-mid);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    padding: 16px 0;
+    vertical-align: top;
+  }
+
+  .detail-table td {
+    padding: 16px 0;
+    color: var(--text-main);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  .venue-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    display: block;
+  }
+
+  .free-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== TRUST ===== */
+  .trust {
+    background: var(--beige);
+    padding: 64px 24px;
+  }
+
+  .trust-grid {
+    max-width: 640px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .trust-item {
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--beige-dark);
+    border-radius: 6px;
+    padding: 24px 16px;
+  }
+
+  .trust-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .trust-item h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+
+  .trust-item p {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    background: var(--green-pale);
+    padding: 72px 24px;
+    text-align: center;
+    color: var(--text-main);
+  }
+
+  .cta-section h2 {
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+    color: var(--green-dark);
+  }
+
+  .cta-section p {
+    font-size: 14px;
+    color: var(--text-mid);
+    margin-bottom: 36px;
+    line-height: 1.9;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--green-mid);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 18px 48px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--green-dark);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 14px 40px;
+    border-radius: 4px;
+    border: 1.5px solid var(--green-mid);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+  }
+
+  .cta-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 24px;
+    line-height: 1.8;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--green-mist);
+    color: var(--text-muted);
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  footer strong {
+    color: var(--green-dark);
+    font-weight: 700;
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 480px) {
+    .trouble-grid {
+      grid-template-columns: 1fr;
+    }
+    .trust-grid {
+      grid-template-columns: 1fr;
+    }
+    .detail-card {
+      padding: 28px 20px;
+    }
+    .detail-table th {
+      width: 35%;
+      font-size: 11px;
+    }
+    .detail-table td {
+      font-size: 14px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+<img src="shinohara.png" alt="生前整理相談室 和〜なごみ〜" style="height: 48px; width: auto;">
+  <a href="#cta" class="header-cta">無料で参加する</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-eyebrow">参加費無料・予約不要</span>
+  <h1>生前整理は、<span>想いをつなぐ</span>こと。<br>一人で抱えないで。</h1>
+  <p class="hero-lead">
+    物を処分することじゃない。<br>
+    大切な想いを、大切な人へつなぐための<br>
+    無料相談会を開催します。
+  </p>
+
+  <div class="hero-date-box">
+    <p class="hero-date-label">次回開催日</p>
+    <p class="hero-dates">
+      2026年8月15日（土）<br>
+      2026年8月28日（金）
+    </p>
+    <p class="hero-time">各回 11:00〜13:00 / 14:00〜16:00（2部制）</p>
+  </div>
+
+  <br>
+  <a href="#cta" class="hero-cta">詳しく見る・参加申込み</a>
+  <p class="hero-cta-sub">相談・参加・見学　すべて無料</p>
+</section>
+
+<!-- TROUBLE -->
+<section class="trouble">
+  <div class="section-title">
+    <span class="section-eyebrow">TROUBLE</span>
+    <h2>こんなお悩み、ありませんか？</h2>
+  </div>
+  <div class="trouble-grid">
+    <div class="trouble-item">自分が亡くなった後、家族に迷惑をかけたくない</div>
+    <div class="trouble-item">家の中のものをどうすればいいかわからない</div>
+    <div class="trouble-item">価値のあるものと処分していいものの区別がつかない</div>
+    <div class="trouble-item">専門家に相談したいが、どこに行けばいいか不明</div>
+    <div class="trouble-item">終活を考えているが、何から始めればいいか</div>
+    <div class="trouble-item">家族に伝えたいことを整理したい</div>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section class="concept">
+  <p class="concept-quote">生前整理は、物を捨てることじゃない。</p>
+  <p class="concept-body">
+    大切な想いを、大切な人へつなぐこと。<br>
+    私たちはそう考えています。<br><br>
+    和〜なごみ〜は、整理・買取・専門家へのご紹介まで、<br>
+    まるごとサポートする無料相談窓口です。<br>
+    一人で抱えないで、まず和〜なごみ〜へ。
+  </p>
+  <p class="concept-tagline">想いをつなぐ。縁をつなぐ。それが和〜なごみ〜です。</p>
+</section>
+
+<!-- FLOW -->
+<section class="flow">
+  <div class="section-title">
+    <span class="section-eyebrow">FLOW</span>
+    <h2>当日の流れ</h2>
+  </div>
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <h3>受付</h3>
+        <p>お名前のご記入のみ。予約不要でご参加いただけます。</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <h3>セミナー（約40分）</h3>
+        <p>生前整理アドバイザーによる基礎セミナー。生前整理の考え方・進め方をわかりやすく解説します。</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <h3>個別相談（希望者）</h3>
+        <p>セミナー後、個別にご相談いただけます。具体的なお悩みをお気軽にどうぞ。</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-content">
+        <h3>1回の相談で、次にやることが見えてきます</h3>
+        <p>「何から始めればいいかわからない」という方ほど、個別相談をご活用ください。整理の進め方から査定のご相談、状況に応じた遺品整理・司法書士・不動産の専門家紹介まで、その場でご案内できます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAIL -->
+<section class="detail">
+  <div class="section-title">
+    <span class="section-eyebrow">DETAIL</span>
+    <h2>開催情報</h2>
+  </div>
+  <div class="detail-card">
+    <table class="detail-table">
+      <tr>
+        <th>開催日</th>
+        <td>
+          2026年8月15日（土）<br>
+          2026年8月28日（金）
+        </td>
+      </tr>
+      <tr>
+        <th>時間</th>
+        <td>
+          第1部 11:00〜13:00<br>
+          第2部 14:00〜16:00
+        </td>
+      </tr>
+      <tr>
+        <th>会場</th>
+        <td>
+          吉祥院いきいき市民活動センター<br>
+          <span class="venue-note">〒601-8335 京都市南区吉祥院砂ノ町47</span><br>
+          <a href="https://maps.google.com/?q=京都市南区吉祥院砂ノ町47" target="_blank" style="font-size:12px; color:var(--green-dark); text-decoration:underline;">Googleマップで見る →</a>
+        </td>
+      </tr>
+      <tr>
+        <th>参加費</th>
+        <td><span class="free-badge">無料</span></td>
+      </tr>
+      <tr>
+        <th>主催</th>
+        <td>生前整理相談室 和〜なごみ〜<br>（運営：株式会社泰和）</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+
+<!-- STAFF -->
+<section class="staff-section">
+  <div class="section-title">
+    <span class="section-eyebrow">STAFF</span>
+    <h2>担当スタッフのご紹介</h2>
+  </div>
+  <div class="staff-card">
+    <img src="shinohara.png" alt="篠原店長" class="staff-photo">
+    <div>
+      <p class="staff-name">篠原 店長</p>
+      <span class="staff-role">生前整理相談室 和〜なごみ〜</span>
+      <span class="staff-badge">生前整理アドバイザー2級</span>
+      <p class="staff-message">
+        「何から始めればいいかわからない」<br>
+        そんな方こそ、まずお気軽にお話しください。<br>
+        一緒に、あなたのペースで考えましょう。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="section-title">
+    <span class="section-eyebrow">TRUST</span>
+    <h2>安心してご参加ください</h2>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-item">
+      <span class="trust-icon">🏅</span>
+      <h3>生前整理<br>アドバイザー2級</h3>
+      <p>資格保有者が対応します</p>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🆓</span>
+      <h3>相談・参加<br>すべて無料</h3>
+      <p>費用は一切かかりません</p>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🤝</span>
+      <h3>押し売り<br>一切なし</h3>
+      <p>無理な勧誘はしません</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <h2>一人で抱えないで、<br>まず和〜なごみ〜へ。</h2>
+  <p>
+    まずは気軽にご参加ください。<br>
+    相談だけでも、見学だけでも大丈夫です。
+  </p>
+  <div class="cta-buttons">
+    <a href="#" class="btn-primary">出張査定・参加を予約する</a>
+    <a href="#" class="btn-secondary">LINEで気軽に相談する</a>
+  </div>
+  <p class="cta-note">
+    ご不明な点はLINEからお気軽にどうぞ。<br>
+    相談・見学・予約　すべて無料です。
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>生前整理相談室 和〜なごみ〜</strong>
+  運営：株式会社泰和<br>
+  協力：買取大吉 竹田中川原町店<br><br>
+  © 2026 生前整理相談室 和〜なごみ〜
+</footer>
+
+</body>
+</html>
